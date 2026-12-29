@@ -29,6 +29,12 @@ const grammar = {
       "include": "#block-attribute"
     },
     {
+      "include": "#bare-attribute"
+    },
+    {
+      "include": "#attribute"
+    },
+    {
       "include": "#enum"
     },
     {
@@ -236,7 +242,7 @@ const grammar = {
           ]
         }
       },
-      "end": "(?<=\\))|(?=\\s*@|\\s*,|\\s*\\}|\\s+\\$?[A-Za-z_][A-Za-z0-9_-]*(?:\\$[A-Za-z_][A-Za-z0-9_-]*)*\\b|\\r?\\n\\s*(?:\\$?[A-Za-z_][A-Za-z0-9_-]*(?:\\$[A-Za-z_][A-Za-z0-9_-]*)*\\b|@@|\\}))",
+      "end": "(?<=\\))|(?=\\s*@|\\s*,|\\s*\\}|\\s+\\$?[A-Za-z_][A-Za-z0-9_-]*(?:\\$[A-Za-z_][A-Za-z0-9_-]*)*\\b|\\r?\\n\\s*(?:\\$?[A-Za-z_][A-Za-z0-9_-]*(?:\\$[A-Za-z_][A-Za-z0-9_-]*)*\\b|@|\\}))",
       "patterns": [
         {
           "include": "#comments"
@@ -925,7 +931,7 @@ const grammar = {
           ]
         }
       },
-      "end": "(?<=\\))|(?=\\s*@@|\\s*@|\\s*,|\\s*\\}|\\s+\\$?[A-Za-z_][A-Za-z0-9_-]*(?:\\$[A-Za-z_][A-Za-z0-9_-]*)*\\b|\\r?\\n\\s*(?:\\$?[A-Za-z_][A-Za-z0-9_-]*(?:\\$[A-Za-z_][A-Za-z0-9_-]*)*\\b|@@|\\}))",
+      "end": "(?<=\\))|(?=\\s*@@|\\s*@|\\s*,|\\s*\\}|\\s+\\$?[A-Za-z_][A-Za-z0-9_-]*(?:\\$[A-Za-z_][A-Za-z0-9_-]*)*\\b|\\r?\\n\\s*(?:\\$?[A-Za-z_][A-Za-z0-9_-]*(?:\\$[A-Za-z_][A-Za-z0-9_-]*)*\\b|@|\\}))",
       "patterns": [
         {
           "include": "#comments"
@@ -1942,6 +1948,12 @@ const grammar = {
           "include": "#block-attribute"
         },
         {
+          "include": "#bare-attribute"
+        },
+        {
+          "include": "#attribute"
+        },
+        {
           "include": "#enum-variant"
         },
         {
@@ -1974,7 +1986,7 @@ const grammar = {
           "name": "variable.other.enummember.baml"
         }
       },
-      "end": "(?=,|\\s+@@|\\s*\\}|\\s+\\$?[A-Za-z_][A-Za-z0-9_-]*(?:\\$[A-Za-z_][A-Za-z0-9_-]*)*\\b|\\r?\\n\\s*(?:\\$?[A-Za-z_][A-Za-z0-9_-]*(?:\\$[A-Za-z_][A-Za-z0-9_-]*)*\\b|@@|\\}))",
+      "end": "(?=,|\\s+@@|\\s*\\}|\\s+\\$?[A-Za-z_][A-Za-z0-9_-]*(?:\\$[A-Za-z_][A-Za-z0-9_-]*)*\\b|\\r?\\n\\s*(?:\\$?[A-Za-z_][A-Za-z0-9_-]*(?:\\$[A-Za-z_][A-Za-z0-9_-]*)*\\b|@|\\}))",
       "patterns": [
         {
           "include": "#comments"
@@ -2931,6 +2943,12 @@ const grammar = {
         },
         {
           "include": "#associated-type"
+        },
+        {
+          "include": "#bare-attribute"
+        },
+        {
+          "include": "#attribute"
         },
         {
           "include": "#field"
