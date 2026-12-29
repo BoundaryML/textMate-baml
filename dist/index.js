@@ -14,21 +14,6 @@ const grammar = {
       "include": "#comments"
     },
     {
-      "include": "#client"
-    },
-    {
-      "include": "#retry-policy"
-    },
-    {
-      "include": "#generator"
-    },
-    {
-      "include": "#template-string"
-    },
-    {
-      "include": "#block-attribute"
-    },
-    {
       "include": "#bare-attribute"
     },
     {
@@ -226,7 +211,7 @@ const grammar = {
     },
     "attribute": {
       "name": "meta.attribute.baml",
-      "begin": "(@)(?!@)\\s*(\\$?[A-Za-z_][A-Za-z0-9_-]*(?:\\$[A-Za-z_][A-Za-z0-9_-]*)*(?:\\s*\\.\\s*\\$?[A-Za-z_][A-Za-z0-9_-]*(?:\\$[A-Za-z_][A-Za-z0-9_-]*)*)*)\\b",
+      "begin": "(@)\\s*(\\$?[A-Za-z_][A-Za-z0-9_-]*(?:\\$[A-Za-z_][A-Za-z0-9_-]*)*(?:\\s*\\.\\s*\\$?[A-Za-z_][A-Za-z0-9_-]*(?:\\$[A-Za-z_][A-Za-z0-9_-]*)*)*)\\b",
       "beginCaptures": {
         "1": {
           "name": "punctuation.definition.annotation.baml storage.type.annotation.baml"
@@ -880,7 +865,7 @@ const grammar = {
     },
     "bare-attribute": {
       "name": "meta.attribute.baml",
-      "match": "(@)(?!@)\\s*(\\$?[A-Za-z_][A-Za-z0-9_-]*(?:\\$[A-Za-z_][A-Za-z0-9_-]*)*\\s*\\.\\s*\\$?[A-Za-z_][A-Za-z0-9_-]*(?:\\$[A-Za-z_][A-Za-z0-9_-]*)*(?:\\s*\\.\\s*\\$?[A-Za-z_][A-Za-z0-9_-]*(?:\\$[A-Za-z_][A-Za-z0-9_-]*)*)*|skip)\\b(?=\\s*(?:@|,|\\}|$|//|/\\*))",
+      "match": "(@)\\s*(\\$?[A-Za-z_][A-Za-z0-9_-]*(?:\\$[A-Za-z_][A-Za-z0-9_-]*)*\\s*\\.\\s*\\$?[A-Za-z_][A-Za-z0-9_-]*(?:\\$[A-Za-z_][A-Za-z0-9_-]*)*(?:\\s*\\.\\s*\\$?[A-Za-z_][A-Za-z0-9_-]*(?:\\$[A-Za-z_][A-Za-z0-9_-]*)*)*|skip)\\b(?=\\s*(?:@|,|\\}|$|//|/\\*))",
       "captures": {
         "1": {
           "name": "punctuation.definition.annotation.baml storage.type.annotation.baml"
@@ -913,34 +898,6 @@ const grammar = {
       "name": "constant.numeric.bigint.baml",
       "match": "\\b[0-9]+n"
     },
-    "block-attribute": {
-      "name": "meta.attribute.block.baml",
-      "begin": "(@@)\\s*(\\$?[A-Za-z_][A-Za-z0-9_-]*(?:\\$[A-Za-z_][A-Za-z0-9_-]*)*(?:\\s*\\.\\s*\\$?[A-Za-z_][A-Za-z0-9_-]*(?:\\$[A-Za-z_][A-Za-z0-9_-]*)*)*)\\b",
-      "beginCaptures": {
-        "1": {
-          "name": "punctuation.definition.annotation.baml storage.type.annotation.baml"
-        },
-        "2": {
-          "patterns": [
-            {
-              "include": "#accessor-dot"
-            },
-            {
-              "include": "#attribute-path-segment"
-            }
-          ]
-        }
-      },
-      "end": "(?<=\\))|(?=\\s*@@|\\s*@|\\s*,|\\s*\\}|\\s+\\$?[A-Za-z_][A-Za-z0-9_-]*(?:\\$[A-Za-z_][A-Za-z0-9_-]*)*\\b|\\r?\\n\\s*(?:\\$?[A-Za-z_][A-Za-z0-9_-]*(?:\\$[A-Za-z_][A-Za-z0-9_-]*)*\\b|@|\\}))",
-      "patterns": [
-        {
-          "include": "#comments"
-        },
-        {
-          "include": "#attribute-arguments"
-        }
-      ]
-    },
     "block-comment": {
       "name": "comment.block.baml",
       "begin": "/\\*",
@@ -956,9 +913,6 @@ const grammar = {
         },
         {
           "include": "#test"
-        },
-        {
-          "include": "#watch-statement"
         },
         {
           "include": "#let-type-statement"
@@ -1208,7 +1162,7 @@ const grammar = {
           "name": "keyword.declaration.class.baml"
         }
       },
-      "end": "(?<=\\})|(?=^\\s*(?:client|retry_policy|generator|template_string|class|enum|interface|implements|implement|function|testset|test|type)\\b)",
+      "end": "(?<=\\})|(?=^\\s*(?:class|enum|interface|implements|implement|function|testset|test|type)\\b)",
       "patterns": [
         {
           "include": "#comments"
@@ -1238,9 +1192,6 @@ const grammar = {
       "patterns": [
         {
           "include": "#comments"
-        },
-        {
-          "include": "#block-attribute"
         },
         {
           "include": "#bare-attribute"
@@ -1343,7 +1294,7 @@ const grammar = {
     "class-header": {
       "name": "meta.class.header.baml",
       "begin": "\\G\\s*",
-      "end": "(?=\\{)|(?=^\\s*(?:client|retry_policy|generator|template_string|class|enum|interface|implements|implement|function|testset|test|type)\\b)",
+      "end": "(?=\\{)|(?=^\\s*(?:class|enum|interface|implements|implement|function|testset|test|type)\\b)",
       "patterns": [
         {
           "include": "#comments"
@@ -1359,36 +1310,6 @@ const grammar = {
     "class-name": {
       "name": "entity.name.type.class.baml",
       "match": "\\b\\$?[A-Za-z_][A-Za-z0-9_-]*(?:\\$[A-Za-z_][A-Za-z0-9_-]*)*\\b"
-    },
-    "client": {
-      "name": "meta.client.baml",
-      "begin": "^\\s*(client)\\b(?:\\s*(<)\\s*(\\$?[A-Za-z_][A-Za-z0-9_-]*(?:\\$[A-Za-z_][A-Za-z0-9_-]*)*)\\s*(>)\\s*|\\s+)(\\$?[A-Za-z_][A-Za-z0-9_-]*(?:\\$[A-Za-z_][A-Za-z0-9_-]*)*)\\b(?=\\s*\\{)",
-      "beginCaptures": {
-        "1": {
-          "name": "keyword.declaration.client.baml"
-        },
-        "2": {
-          "name": "punctuation.definition.type-parameters.begin.baml"
-        },
-        "3": {
-          "name": "support.type.client.baml"
-        },
-        "4": {
-          "name": "punctuation.definition.type-parameters.end.baml"
-        },
-        "5": {
-          "name": "entity.name.client.baml"
-        }
-      },
-      "end": "(?<=\\})",
-      "patterns": [
-        {
-          "include": "#comments"
-        },
-        {
-          "include": "#config-block"
-        }
-      ]
     },
     "code-block": {
       "name": "meta.block.code.baml",
@@ -1553,112 +1474,6 @@ const grammar = {
         }
       ]
     },
-    "config-array": {
-      "patterns": [
-        {
-          "include": "#config-array-body"
-        }
-      ]
-    },
-    "config-array-body": {
-      "name": "meta.config.array.baml",
-      "begin": "\\[",
-      "beginCaptures": {
-        "0": {
-          "name": "punctuation.definition.array.begin.baml"
-        }
-      },
-      "end": "\\]",
-      "endCaptures": {
-        "0": {
-          "name": "punctuation.definition.array.end.baml"
-        }
-      },
-      "patterns": [
-        {
-          "include": "#comments"
-        },
-        {
-          "include": "#config-block"
-        },
-        {
-          "include": "#config-array"
-        },
-        {
-          "include": "#expression"
-        },
-        {
-          "include": "#comma"
-        }
-      ]
-    },
-    "config-block": {
-      "patterns": [
-        {
-          "include": "#config-block-body"
-        }
-      ]
-    },
-    "config-block-body": {
-      "name": "meta.config.block.baml",
-      "begin": "\\{",
-      "beginCaptures": {
-        "0": {
-          "name": "punctuation.definition.block.begin.baml"
-        }
-      },
-      "end": "\\}",
-      "endCaptures": {
-        "0": {
-          "name": "punctuation.definition.block.end.baml"
-        }
-      },
-      "patterns": [
-        {
-          "include": "#comments"
-        },
-        {
-          "include": "#config-field"
-        },
-        {
-          "include": "#comma"
-        }
-      ]
-    },
-    "config-field": {
-      "name": "meta.field.config.baml",
-      "begin": "(?:^\\s*|(?<=[\\{,])\\s*)(?:(\\$?[A-Za-z_][A-Za-z0-9_-]*(?:\\$[A-Za-z_][A-Za-z0-9_-]*)*)\\b|(\"(?:\\\\.|[^\"\\\\])*\"))\\s*(:)?",
-      "beginCaptures": {
-        "1": {
-          "name": "variable.other.property.baml"
-        },
-        "2": {
-          "patterns": [
-            {
-              "include": "#string-literal"
-            }
-          ]
-        },
-        "3": {
-          "name": "punctuation.separator.colon.baml"
-        }
-      },
-      "end": "(?=,|\\r?\\n|\\})",
-      "patterns": [
-        {
-          "include": "#comments"
-        },
-        {
-          "include": "#config-block"
-        },
-        {
-          "include": "#config-array"
-        },
-        {
-          "include": "#expression"
-        }
-      ]
-    },
     "constructor-body": {
       "name": "meta.constructor.body.baml",
       "begin": "\\{",
@@ -1679,9 +1494,6 @@ const grammar = {
         },
         {
           "include": "#constructor-field"
-        },
-        {
-          "include": "#constructor-field-shorthand"
         },
         {
           "include": "#comma"
@@ -1725,24 +1537,6 @@ const grammar = {
         },
         "2": {
           "name": "punctuation.separator.colon.baml"
-        }
-      },
-      "end": "(?=,|\\})",
-      "patterns": [
-        {
-          "include": "#comments"
-        },
-        {
-          "include": "#expression"
-        }
-      ]
-    },
-    "constructor-field-shorthand": {
-      "name": "meta.constructor.field.baml",
-      "begin": "(?:^|(?<=[{,])|(?<=\\*/))[ \\t]*(\\$?[A-Za-z_][A-Za-z0-9_-]*(?:\\$[A-Za-z_][A-Za-z0-9_-]*)*)[ \\t]+(?=#+\"|\"|b\"|\\`|\\[|[0-9+-]|true\\b|false\\b|null\\b|env\\b)",
-      "beginCaptures": {
-        "1": {
-          "name": "variable.other.property.baml"
         }
       },
       "end": "(?=,|\\})",
@@ -1913,7 +1707,7 @@ const grammar = {
           "name": "keyword.declaration.enum.baml"
         }
       },
-      "end": "(?<=\\})|(?=^\\s*(?:client|retry_policy|generator|template_string|class|enum|interface|implements|implement|function|testset|test|type)\\b)",
+      "end": "(?<=\\})|(?=^\\s*(?:class|enum|interface|implements|implement|function|testset|test|type)\\b)",
       "patterns": [
         {
           "include": "#comments"
@@ -1934,7 +1728,7 @@ const grammar = {
           "name": "punctuation.definition.block.begin.baml"
         }
       },
-      "end": "\\}|(?=^\\s*(?:client|retry_policy|generator|template_string|class|enum|interface|implements|implement|function|testset|test|type)\\b)",
+      "end": "\\}|(?=^\\s*(?:class|enum|interface|implements|implement|function|testset|test|type)\\b)",
       "endCaptures": {
         "0": {
           "name": "punctuation.definition.block.end.baml"
@@ -1943,9 +1737,6 @@ const grammar = {
       "patterns": [
         {
           "include": "#comments"
-        },
-        {
-          "include": "#block-attribute"
         },
         {
           "include": "#bare-attribute"
@@ -1964,7 +1755,7 @@ const grammar = {
     "enum-header": {
       "name": "meta.enum.header.baml",
       "begin": "\\G\\s*",
-      "end": "(?=\\{)|(?=^\\s*(?:client|retry_policy|generator|template_string|class|enum|interface|implements|implement|function|testset|test|type)\\b)",
+      "end": "(?=\\{)|(?=^\\s*(?:class|enum|interface|implements|implement|function|testset|test|type)\\b)",
       "patterns": [
         {
           "include": "#comments"
@@ -1986,7 +1777,7 @@ const grammar = {
           "name": "variable.other.enummember.baml"
         }
       },
-      "end": "(?=,|\\s+@@|\\s*\\}|\\s+\\$?[A-Za-z_][A-Za-z0-9_-]*(?:\\$[A-Za-z_][A-Za-z0-9_-]*)*\\b|\\r?\\n\\s*(?:\\$?[A-Za-z_][A-Za-z0-9_-]*(?:\\$[A-Za-z_][A-Za-z0-9_-]*)*\\b|@|\\}))",
+      "end": "(?=,|\\s*\\}|\\s+\\$?[A-Za-z_][A-Za-z0-9_-]*(?:\\$[A-Za-z_][A-Za-z0-9_-]*)*\\b|\\r?\\n\\s*(?:\\$?[A-Za-z_][A-Za-z0-9_-]*(?:\\$[A-Za-z_][A-Za-z0-9_-]*)*\\b|@|\\}))",
       "patterns": [
         {
           "include": "#comments"
@@ -2422,12 +2213,6 @@ const grammar = {
       },
       "patterns": [
         {
-          "include": "#llm-client-field"
-        },
-        {
-          "include": "#llm-prompt-field"
-        },
-        {
           "include": "#block-contents"
         }
       ]
@@ -2549,27 +2334,6 @@ const grammar = {
         },
         {
           "include": "#type-expression"
-        }
-      ]
-    },
-    "generator": {
-      "name": "meta.generator.baml",
-      "begin": "^\\s*(generator)\\b(?:\\s+(\\$?[A-Za-z_][A-Za-z0-9_-]*(?:\\$[A-Za-z_][A-Za-z0-9_-]*)*))?\\s*(?=\\{)",
-      "beginCaptures": {
-        "1": {
-          "name": "keyword.declaration.generator.baml"
-        },
-        "2": {
-          "name": "entity.name.generator.baml"
-        }
-      },
-      "end": "(?<=\\})",
-      "patterns": [
-        {
-          "include": "#comments"
-        },
-        {
-          "include": "#config-block"
         }
       ]
     },
@@ -3260,54 +3024,6 @@ const grammar = {
         }
       ]
     },
-    "llm-client-field": {
-      "name": "meta.field.llm.client.baml",
-      "begin": "^\\s*(client)\\b\\s*(:)?(?!\\s*\\.)",
-      "beginCaptures": {
-        "1": {
-          "name": "keyword.other.llm.client.baml"
-        },
-        "2": {
-          "name": "punctuation.separator.colon.baml"
-        }
-      },
-      "end": "$",
-      "patterns": [
-        {
-          "include": "#comments"
-        },
-        {
-          "include": "#expression"
-        }
-      ]
-    },
-    "llm-prompt-field": {
-      "name": "meta.field.llm.prompt.baml",
-      "begin": "^\\s*(prompt)\\b\\s*(:)?",
-      "beginCaptures": {
-        "1": {
-          "name": "keyword.other.llm.prompt.baml"
-        },
-        "2": {
-          "name": "punctuation.separator.colon.baml"
-        }
-      },
-      "end": "$",
-      "patterns": [
-        {
-          "include": "#comments"
-        },
-        {
-          "include": "#template-string-body"
-        },
-        {
-          "include": "#backtick-string"
-        },
-        {
-          "include": "#expression"
-        }
-      ]
-    },
     "map-expression": {
       "name": "meta.expression.map.baml",
       "begin": "\\bmap\\b(?=\\s*\\{)",
@@ -3916,175 +3632,6 @@ const grammar = {
         }
       ]
     },
-    "raw-string": {
-      "patterns": [
-        {
-          "include": "#raw-string-8"
-        },
-        {
-          "include": "#raw-string-7"
-        },
-        {
-          "include": "#raw-string-6"
-        },
-        {
-          "include": "#raw-string-5"
-        },
-        {
-          "include": "#raw-string-4"
-        },
-        {
-          "include": "#raw-string-3"
-        },
-        {
-          "include": "#raw-string-2"
-        },
-        {
-          "include": "#raw-string-1"
-        }
-      ]
-    },
-    "raw-string-1": {
-      "name": "string.quoted.raw.baml",
-      "begin": "(?<!#)(#{1})\"",
-      "beginCaptures": {
-        "1": {
-          "name": "punctuation.definition.string.begin.baml"
-        }
-      },
-      "end": "\"(#{1})",
-      "endCaptures": {
-        "1": {
-          "name": "punctuation.definition.string.end.baml"
-        }
-      }
-    },
-    "raw-string-2": {
-      "name": "string.quoted.raw.baml",
-      "begin": "(?<!#)(#{2})\"",
-      "beginCaptures": {
-        "1": {
-          "name": "punctuation.definition.string.begin.baml"
-        }
-      },
-      "end": "\"(#{2})",
-      "endCaptures": {
-        "1": {
-          "name": "punctuation.definition.string.end.baml"
-        }
-      }
-    },
-    "raw-string-3": {
-      "name": "string.quoted.raw.baml",
-      "begin": "(?<!#)(#{3})\"",
-      "beginCaptures": {
-        "1": {
-          "name": "punctuation.definition.string.begin.baml"
-        }
-      },
-      "end": "\"(#{3})",
-      "endCaptures": {
-        "1": {
-          "name": "punctuation.definition.string.end.baml"
-        }
-      }
-    },
-    "raw-string-4": {
-      "name": "string.quoted.raw.baml",
-      "begin": "(?<!#)(#{4})\"",
-      "beginCaptures": {
-        "1": {
-          "name": "punctuation.definition.string.begin.baml"
-        }
-      },
-      "end": "\"(#{4})",
-      "endCaptures": {
-        "1": {
-          "name": "punctuation.definition.string.end.baml"
-        }
-      }
-    },
-    "raw-string-5": {
-      "name": "string.quoted.raw.baml",
-      "begin": "(?<!#)(#{5})\"",
-      "beginCaptures": {
-        "1": {
-          "name": "punctuation.definition.string.begin.baml"
-        }
-      },
-      "end": "\"(#{5})",
-      "endCaptures": {
-        "1": {
-          "name": "punctuation.definition.string.end.baml"
-        }
-      }
-    },
-    "raw-string-6": {
-      "name": "string.quoted.raw.baml",
-      "begin": "(?<!#)(#{6})\"",
-      "beginCaptures": {
-        "1": {
-          "name": "punctuation.definition.string.begin.baml"
-        }
-      },
-      "end": "\"(#{6})",
-      "endCaptures": {
-        "1": {
-          "name": "punctuation.definition.string.end.baml"
-        }
-      }
-    },
-    "raw-string-7": {
-      "name": "string.quoted.raw.baml",
-      "begin": "(?<!#)(#{7})\"",
-      "beginCaptures": {
-        "1": {
-          "name": "punctuation.definition.string.begin.baml"
-        }
-      },
-      "end": "\"(#{7})",
-      "endCaptures": {
-        "1": {
-          "name": "punctuation.definition.string.end.baml"
-        }
-      }
-    },
-    "raw-string-8": {
-      "name": "string.quoted.raw.baml",
-      "begin": "(?<!#)(#{8})\"",
-      "beginCaptures": {
-        "1": {
-          "name": "punctuation.definition.string.begin.baml"
-        }
-      },
-      "end": "\"(#{8})",
-      "endCaptures": {
-        "1": {
-          "name": "punctuation.definition.string.end.baml"
-        }
-      }
-    },
-    "retry-policy": {
-      "name": "meta.retry-policy.baml",
-      "begin": "^\\s*(retry_policy)\\s+(\\$?[A-Za-z_][A-Za-z0-9_-]*(?:\\$[A-Za-z_][A-Za-z0-9_-]*)*)\\b(?=\\s*\\{)",
-      "beginCaptures": {
-        "1": {
-          "name": "keyword.declaration.retry-policy.baml"
-        },
-        "2": {
-          "name": "entity.name.retry-policy.baml"
-        }
-      },
-      "end": "(?<=\\})",
-      "patterns": [
-        {
-          "include": "#comments"
-        },
-        {
-          "include": "#config-block"
-        }
-      ]
-    },
     "return-statement": {
       "name": "meta.statement.return.baml",
       "begin": "(?:^\\s*|\\G\\s*|(?<=[{;}])\\s*)(return)\\b",
@@ -4259,424 +3806,9 @@ const grammar = {
         }
       ]
     },
-    "template-comment": {
-      "name": "comment.block.template.baml",
-      "begin": "\\{#",
-      "beginCaptures": {
-        "0": {
-          "name": "punctuation.definition.comment.begin.baml"
-        }
-      },
-      "end": "#\\}",
-      "endCaptures": {
-        "0": {
-          "name": "punctuation.definition.comment.end.baml"
-        }
-      }
-    },
-    "template-control": {
-      "name": "meta.template.control.baml",
-      "begin": "\\{%",
-      "beginCaptures": {
-        "0": {
-          "name": "punctuation.section.template.begin.baml"
-        }
-      },
-      "end": "%\\}",
-      "endCaptures": {
-        "0": {
-          "name": "punctuation.section.template.end.baml"
-        }
-      },
-      "patterns": [
-        {
-          "include": "#comments"
-        },
-        {
-          "include": "#template-keyword"
-        },
-        {
-          "include": "#expression"
-        }
-      ]
-    },
-    "template-interpolation": {
-      "name": "meta.template.interpolation.baml",
-      "begin": "\\{\\{",
-      "beginCaptures": {
-        "0": {
-          "name": "punctuation.section.interpolation.begin.baml"
-        }
-      },
-      "end": "\\}\\}",
-      "endCaptures": {
-        "0": {
-          "name": "punctuation.section.interpolation.end.baml"
-        }
-      },
-      "patterns": [
-        {
-          "include": "#comments"
-        },
-        {
-          "include": "#template-keyword"
-        },
-        {
-          "include": "#expression"
-        }
-      ]
-    },
-    "template-keyword": {
-      "name": "keyword.control.template.baml",
-      "match": "\\b(?:for|endfor|if|elif|else|endif|in|set|filter|endfilter|macro|endmacro|raw|endraw)\\b"
-    },
-    "template-quoted-string-body": {
-      "name": "string.quoted.double.template.baml",
-      "begin": "\"",
-      "beginCaptures": {
-        "0": {
-          "name": "punctuation.definition.string.begin.baml"
-        }
-      },
-      "end": "\"",
-      "endCaptures": {
-        "0": {
-          "name": "punctuation.definition.string.end.baml"
-        }
-      },
-      "patterns": [
-        {
-          "include": "#template-comment"
-        },
-        {
-          "include": "#template-control"
-        },
-        {
-          "include": "#template-interpolation"
-        },
-        {
-          "include": "#string-escape"
-        }
-      ]
-    },
-    "template-raw-string-body-1": {
-      "name": "string.quoted.raw.template.baml",
-      "begin": "(?<!#)(#{1})(\")",
-      "beginCaptures": {
-        "1": {
-          "name": "punctuation.definition.string.begin.baml"
-        },
-        "2": {
-          "name": "punctuation.definition.string.begin.baml"
-        }
-      },
-      "end": "(\")(#{1})",
-      "endCaptures": {
-        "1": {
-          "name": "punctuation.definition.string.end.baml"
-        },
-        "2": {
-          "name": "punctuation.definition.string.end.baml"
-        }
-      },
-      "patterns": [
-        {
-          "include": "#template-comment"
-        },
-        {
-          "include": "#template-control"
-        },
-        {
-          "include": "#template-interpolation"
-        }
-      ]
-    },
-    "template-raw-string-body-2": {
-      "name": "string.quoted.raw.template.baml",
-      "begin": "(?<!#)(#{2})(\")",
-      "beginCaptures": {
-        "1": {
-          "name": "punctuation.definition.string.begin.baml"
-        },
-        "2": {
-          "name": "punctuation.definition.string.begin.baml"
-        }
-      },
-      "end": "(\")(#{2})",
-      "endCaptures": {
-        "1": {
-          "name": "punctuation.definition.string.end.baml"
-        },
-        "2": {
-          "name": "punctuation.definition.string.end.baml"
-        }
-      },
-      "patterns": [
-        {
-          "include": "#template-comment"
-        },
-        {
-          "include": "#template-control"
-        },
-        {
-          "include": "#template-interpolation"
-        }
-      ]
-    },
-    "template-raw-string-body-3": {
-      "name": "string.quoted.raw.template.baml",
-      "begin": "(?<!#)(#{3})(\")",
-      "beginCaptures": {
-        "1": {
-          "name": "punctuation.definition.string.begin.baml"
-        },
-        "2": {
-          "name": "punctuation.definition.string.begin.baml"
-        }
-      },
-      "end": "(\")(#{3})",
-      "endCaptures": {
-        "1": {
-          "name": "punctuation.definition.string.end.baml"
-        },
-        "2": {
-          "name": "punctuation.definition.string.end.baml"
-        }
-      },
-      "patterns": [
-        {
-          "include": "#template-comment"
-        },
-        {
-          "include": "#template-control"
-        },
-        {
-          "include": "#template-interpolation"
-        }
-      ]
-    },
-    "template-raw-string-body-4": {
-      "name": "string.quoted.raw.template.baml",
-      "begin": "(?<!#)(#{4})(\")",
-      "beginCaptures": {
-        "1": {
-          "name": "punctuation.definition.string.begin.baml"
-        },
-        "2": {
-          "name": "punctuation.definition.string.begin.baml"
-        }
-      },
-      "end": "(\")(#{4})",
-      "endCaptures": {
-        "1": {
-          "name": "punctuation.definition.string.end.baml"
-        },
-        "2": {
-          "name": "punctuation.definition.string.end.baml"
-        }
-      },
-      "patterns": [
-        {
-          "include": "#template-comment"
-        },
-        {
-          "include": "#template-control"
-        },
-        {
-          "include": "#template-interpolation"
-        }
-      ]
-    },
-    "template-raw-string-body-5": {
-      "name": "string.quoted.raw.template.baml",
-      "begin": "(?<!#)(#{5})(\")",
-      "beginCaptures": {
-        "1": {
-          "name": "punctuation.definition.string.begin.baml"
-        },
-        "2": {
-          "name": "punctuation.definition.string.begin.baml"
-        }
-      },
-      "end": "(\")(#{5})",
-      "endCaptures": {
-        "1": {
-          "name": "punctuation.definition.string.end.baml"
-        },
-        "2": {
-          "name": "punctuation.definition.string.end.baml"
-        }
-      },
-      "patterns": [
-        {
-          "include": "#template-comment"
-        },
-        {
-          "include": "#template-control"
-        },
-        {
-          "include": "#template-interpolation"
-        }
-      ]
-    },
-    "template-raw-string-body-6": {
-      "name": "string.quoted.raw.template.baml",
-      "begin": "(?<!#)(#{6})(\")",
-      "beginCaptures": {
-        "1": {
-          "name": "punctuation.definition.string.begin.baml"
-        },
-        "2": {
-          "name": "punctuation.definition.string.begin.baml"
-        }
-      },
-      "end": "(\")(#{6})",
-      "endCaptures": {
-        "1": {
-          "name": "punctuation.definition.string.end.baml"
-        },
-        "2": {
-          "name": "punctuation.definition.string.end.baml"
-        }
-      },
-      "patterns": [
-        {
-          "include": "#template-comment"
-        },
-        {
-          "include": "#template-control"
-        },
-        {
-          "include": "#template-interpolation"
-        }
-      ]
-    },
-    "template-raw-string-body-7": {
-      "name": "string.quoted.raw.template.baml",
-      "begin": "(?<!#)(#{7})(\")",
-      "beginCaptures": {
-        "1": {
-          "name": "punctuation.definition.string.begin.baml"
-        },
-        "2": {
-          "name": "punctuation.definition.string.begin.baml"
-        }
-      },
-      "end": "(\")(#{7})",
-      "endCaptures": {
-        "1": {
-          "name": "punctuation.definition.string.end.baml"
-        },
-        "2": {
-          "name": "punctuation.definition.string.end.baml"
-        }
-      },
-      "patterns": [
-        {
-          "include": "#template-comment"
-        },
-        {
-          "include": "#template-control"
-        },
-        {
-          "include": "#template-interpolation"
-        }
-      ]
-    },
-    "template-raw-string-body-8": {
-      "name": "string.quoted.raw.template.baml",
-      "begin": "(?<!#)(#{8})(\")",
-      "beginCaptures": {
-        "1": {
-          "name": "punctuation.definition.string.begin.baml"
-        },
-        "2": {
-          "name": "punctuation.definition.string.begin.baml"
-        }
-      },
-      "end": "(\")(#{8})",
-      "endCaptures": {
-        "1": {
-          "name": "punctuation.definition.string.end.baml"
-        },
-        "2": {
-          "name": "punctuation.definition.string.end.baml"
-        }
-      },
-      "patterns": [
-        {
-          "include": "#template-comment"
-        },
-        {
-          "include": "#template-control"
-        },
-        {
-          "include": "#template-interpolation"
-        }
-      ]
-    },
-    "template-string": {
-      "name": "meta.template-string.baml",
-      "begin": "^\\s*(template_string)\\b",
-      "beginCaptures": {
-        "1": {
-          "name": "keyword.declaration.template-string.baml"
-        }
-      },
-      "end": "(?:(?<=#)|(?<=\"))(?=\\s*(?:\\r?\\n|$))|(?=^\\s*(?:client|retry_policy|generator|template_string|class|enum|interface|implements|implement|function|testset|test|type)\\b)",
-      "patterns": [
-        {
-          "include": "#comments"
-        },
-        {
-          "include": "#template-string-name"
-        },
-        {
-          "include": "#function-parameters"
-        },
-        {
-          "include": "#template-string-body"
-        }
-      ]
-    },
-    "template-string-body": {
-      "patterns": [
-        {
-          "include": "#template-raw-string-body-8"
-        },
-        {
-          "include": "#template-raw-string-body-7"
-        },
-        {
-          "include": "#template-raw-string-body-6"
-        },
-        {
-          "include": "#template-raw-string-body-5"
-        },
-        {
-          "include": "#template-raw-string-body-4"
-        },
-        {
-          "include": "#template-raw-string-body-3"
-        },
-        {
-          "include": "#template-raw-string-body-2"
-        },
-        {
-          "include": "#template-raw-string-body-1"
-        },
-        {
-          "include": "#template-quoted-string-body"
-        }
-      ]
-    },
-    "template-string-name": {
-      "name": "entity.name.function.template-string.baml",
-      "match": "\\b\\$?[A-Za-z_][A-Za-z0-9_-]*(?:\\$[A-Za-z_][A-Za-z0-9_-]*)*\\b"
-    },
     "test": {
       "name": "meta.test.baml",
-      "begin": "^\\s*(test)\\b(?!(?:[^\\S\\r\\n]+\\$?[A-Za-z_][A-Za-z0-9_-]*(?:\\$[A-Za-z_][A-Za-z0-9_-]*)*[^\\S\\r\\n]*\\{[^\\S\\r\\n]*functions\\b))",
+      "begin": "^\\s*(test)\\b",
       "beginCaptures": {
         "1": {
           "name": "keyword.declaration.test.baml"
@@ -4818,7 +3950,7 @@ const grammar = {
           "name": "keyword.operator.assignment.baml"
         }
       },
-      "end": "(?<=;)|(?=^\\s*(?:client|retry_policy|generator|template_string|class|enum|interface|implements|implement|function|testset|test|type)\\b)",
+      "end": "(?<=;)|(?=^\\s*(?:class|enum|interface|implements|implement|function|testset|test|type)\\b)",
       "patterns": [
         {
           "include": "#comments"
@@ -4942,9 +4074,6 @@ const grammar = {
           "include": "#string-literal"
         },
         {
-          "include": "#raw-string"
-        },
-        {
           "include": "#backtick-string"
         }
       ]
@@ -5052,43 +4181,6 @@ const grammar = {
         },
         {
           "include": "#type-expression"
-        }
-      ]
-    },
-    "watch-statement": {
-      "name": "meta.statement.watch.baml",
-      "begin": "(?:^\\s*|\\G\\s*|(?<=[{;}])\\s*)(watch)\\b",
-      "beginCaptures": {
-        "1": {
-          "name": "keyword.control.watch.baml"
-        }
-      },
-      "end": "(?=[;}]|$)",
-      "patterns": [
-        {
-          "include": "#comments"
-        },
-        {
-          "include": "#watch-statement-pattern"
-        },
-        {
-          "include": "#assignment-operator"
-        },
-        {
-          "include": "#expression"
-        }
-      ]
-    },
-    "watch-statement-pattern": {
-      "name": "meta.pattern.watch.baml",
-      "begin": "\\G\\s*(?=(?:let|const)\\b)",
-      "end": "(?=\\s*=)",
-      "patterns": [
-        {
-          "include": "#comments"
-        },
-        {
-          "include": "#pattern"
         }
       ]
     },
